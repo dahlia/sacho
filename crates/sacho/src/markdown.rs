@@ -63,6 +63,22 @@ mod tests {
     use super::*;
 
     #[test]
+    fn wrapping_preserves_the_escape_before_a_bracketed_reference_link() {
+        let prose = "Updated the documentation to explain how to apply the recommended fixes.";
+        let reference = "\\[[advisory]].";
+        let definition = "[advisory]: https://example.com/advisory";
+        let source = format!(" -  {prose} {reference}\n\n{definition}\n");
+        let expected = format!(" -  {prose}\n    {reference}\n\n{definition}\n");
+
+        let formatted = format_markdown(&source).expect("format the list item");
+        assert_eq!(formatted, expected);
+        assert_eq!(
+            format_markdown(&formatted).expect("reformat the list item"),
+            formatted,
+        );
+    }
+
+    #[test]
     fn escapes_destination_control_characters_as_numeric_references() {
         for (character, entity) in [('\t', "&#9;"), ('\n', "&#10;"), ('\r', "&#13;")] {
             let destination = format!("https://example.com/a{character}b");

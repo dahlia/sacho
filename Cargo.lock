@@ -681,9 +681,9 @@ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 
 [[package]]
 name = "hongdown"
-version = "0.5.3"
+version = "0.5.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "65a2013bec2b4ae22a6b73974c312937aa22d1a7c31dc6ddab6281507ef657c4"
+checksum = "aa1f9b9933ab8a6085f7f2c981426d8291333103ccf2cd5428c9e8c4b44e376c"
 dependencies = [
  "caseless",
  "clap",
