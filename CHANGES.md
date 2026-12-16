@@ -4,7 +4,7 @@ Sacho changelog
 Version 0.4.1
 -------------
 
-To be released.
+Released on December 17, 2026.
 
  -  Fixed a Markdown formatting bug that dropped the backslash before a
     bracketed reference link when the link wrapped onto a new line in a list
