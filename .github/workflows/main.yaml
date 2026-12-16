@@ -135,7 +135,7 @@ jobs:
   docs:
     name: Deploy documentation
     if: github.event_name == 'push'
-    needs: [check, build, test]
+    needs: dist
     runs-on: ubuntu-24.04
     concurrency:
       group: docs-${{ github.ref_type == 'tag' && 'production' || 'canary' }}
@@ -536,7 +536,7 @@ jobs:
   publish:
     name: Publish to crates.io
     if: github.event_name == 'push'
-    needs: [version, check, build, test]
+    needs: [version, dist]
     runs-on: ubuntu-24.04
     environment: release
     permissions:
