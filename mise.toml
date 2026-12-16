@@ -11,13 +11,13 @@ experimental = true
 PWD = "{{cwd}}"
 
 [tools]
-"aqua:dahlia/hongdown" = "0.5.3"
+"aqua:dahlia/hongdown" = "0.5.4"
 "aqua:koalaman/shellcheck" = "0.11.0"
 "aqua:nushell/nushell" = "0.114.0"
 "aqua:rhysd/actionlint" = "1.7.12"
 jj = "0.43.0"
 node = "24.18.0"
-"pipx:mercurial" = "7.2.3"
+"pipx:mercurial" = "7.2.6"
 
 [tools."cargo:cargo-mutants"]
 version = "27.1.0"

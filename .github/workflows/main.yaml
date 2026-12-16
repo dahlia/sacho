@@ -23,7 +23,7 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v7
       - name: Install tools
-        uses: jdx/mise-action@dad1bfd3df957f44999b559dd69dc1671cb4e9ea # v4.2.1
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           version: 2026.7.7
           cache_key: "{{default}}-{{env.MISE_TOOLSET}}"
@@ -86,7 +86,7 @@ jobs:
             exit 1
           fi
       - name: Install tools
-        uses: jdx/mise-action@dad1bfd3df957f44999b559dd69dc1671cb4e9ea # v4.2.1
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           version: 2026.7.7
           cache_key: "{{default}}-{{env.MISE_TOOLSET}}"
@@ -109,7 +109,7 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v7
       - name: Install tools
-        uses: jdx/mise-action@dad1bfd3df957f44999b559dd69dc1671cb4e9ea # v4.2.1
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           version: 2026.7.7
           cache_key: "{{default}}-{{env.MISE_TOOLSET}}"
@@ -124,7 +124,7 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v7
       - name: Install tools
-        uses: jdx/mise-action@dad1bfd3df957f44999b559dd69dc1671cb4e9ea # v4.2.1
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           version: 2026.7.7
           cache_key: "{{default}}-{{env.MISE_TOOLSET}}"
@@ -135,7 +135,7 @@ jobs:
   docs:
     name: Deploy documentation
     if: github.event_name == 'push'
-    needs: [check, build, test]
+    needs: dist
     runs-on: ubuntu-24.04
     concurrency:
       group: docs-${{ github.ref_type == 'tag' && 'production' || 'canary' }}
@@ -235,7 +235,7 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v7
       - name: Install tools
-        uses: jdx/mise-action@dad1bfd3df957f44999b559dd69dc1671cb4e9ea # v4.2.1
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           version: 2026.7.7
           cache_key: "{{default}}-{{env.MISE_TOOLSET}}"
@@ -536,7 +536,7 @@ jobs:
   publish:
     name: Publish to crates.io
     if: github.event_name == 'push'
-    needs: [version, check, build, test]
+    needs: [version, dist]
     runs-on: ubuntu-24.04
     environment: release
     permissions:
@@ -546,7 +546,7 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v7
       - name: Install tools
-        uses: jdx/mise-action@dad1bfd3df957f44999b559dd69dc1671cb4e9ea # v4.2.1
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           version: 2026.7.7
           cache_key: "{{default}}-{{env.MISE_TOOLSET}}"

@@ -7,6 +7,16 @@ Version 0.5.0
 To be released.
 
 
+Version 0.4.1
+-------------
+
+Released on December 17, 2026.
+
+ -  Fixed a Markdown formatting bug that dropped the backslash before a
+    bracketed reference link when the link wrapped onto a new line in a list
+    item. Formatting the result again now leaves it unchanged.
+
+
 Version 0.4.0
 -------------
 
